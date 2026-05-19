@@ -70,11 +70,12 @@ class LibraryItemComponent extends React.PureComponent {
                         </div>
                     ) : null}
                     <img
-                        className={styles.featuredImage}
-                        loading="lazy"
-                        draggable={false}
-                        src={this.props.iconURL}
-                    />
+  			  className={styles.featuredImage}
+ 			   loading="lazy"
+   			 draggable={false}
+  			  /* If it's an extension, force the NexoFlash icon, otherwise use default */
+ 			   src={typeof this.props.extensionId === 'string' ? '/static/favicon.ico' : this.props.iconURL}
+		/>
                 </div>
                 {this.props.insetIconURL ? (
                     <div className={styles.libraryItemInsetImageContainer}>
